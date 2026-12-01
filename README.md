@@ -4,10 +4,10 @@ Aplicação acadêmica para organizar tarefas pessoais com cadastro, login, prio
 
 ## Integrantes
 
-| Integrante  | GitHub                                                        | Contribuição                                                             |
-| ----------- | ------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| João Victor | [joaovictor34689-oss](https://github.com/joaovictor34689-oss) | API Express, modelos Mongoose, autenticação e CRUD inicial               |
-| Pedro Renan | [Pedro-Renan](https://github.com/Pedro-Renan)                 | Interface React, integração, correções, testes e documentação de entrega |
+| Integrante  | Matrícula                     | Contribuição                                                             |
+| ----------- | ----------------------------- | ------------------------------------------------------------------------ |
+| João Victor Crispim Pinheiro   | 2024010275 | API Express, modelos Mongoose, autenticação e CRUD inicial               |
+| Pedro Renan Rodrigues da Silva | 2024010358 | Interface React, integração, correções, testes e documentação de entrega |
 
 ## Tecnologias e organização
 
