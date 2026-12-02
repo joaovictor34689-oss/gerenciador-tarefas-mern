@@ -59,8 +59,8 @@ router.post(
       .isString()
       .bail()
       .notEmpty()
-      .isLength({ max: 72 })
-      .withMessage('Informe sua senha.')
+      .custom((value) => Buffer.byteLength(value, 'utf8') <= 72)
+      .withMessage('A senha deve ter no máximo 72 bytes.')
   ],
   validateRequest,
   authController.login

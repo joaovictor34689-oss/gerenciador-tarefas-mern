@@ -127,12 +127,12 @@ pnpm check
 pnpm test
 pnpm exec playwright install chromium
 pnpm test:e2e
-pnpm audit --prod
+pnpm audit
 ```
 
-`pnpm check` executa ESLint, sintaxe do back-end e build de produção do React. `pnpm test` inicia um processo real de MongoDB temporário com `mongodb-memory-server`: não utiliza Atlas nem mocks de persistência. A primeira execução precisa de internet para baixar o binário MongoDB compatível com o sistema.
+`pnpm check` executa ESLint, sintaxe do back-end e build de produção do React. `pnpm test` inicia um processo real de MongoDB temporário com `mongodb-memory-server`: não utiliza Atlas nem mocks de persistência. A primeira execução precisa de internet para baixar o binário MongoDB compatível com o sistema. `pnpm audit` verifica dependências de produção e de desenvolvimento; versões transitivas vulneráveis de `minimatch` e `cross-spawn` são restringidas no workspace e registradas no lockfile.
 
-Os testes de API cobrem cadastro, hash bcrypt, JWT, login, CRUD, persistência após reconexão, isolamento entre contas, tentativa de injeção, validações, JSON inválido, limite de payload e limite de autenticação. Os testes Playwright sobem API, MongoDB e Vite isolados nas portas 5000/5173; pare sua aplicação local antes de executá-los. Eles cobrem o fluxo completo no Chromium, edição/remoção de data, busca/filtros, confirmação de exclusão, sessão inválida, conteúdo HTML tratado como texto, tela móvel e recuperação de falha de rede.
+Os testes de API cobrem cadastro, hash bcrypt, JWT, login, limite de bytes UTF-8 antes do bcrypt, CRUD, persistência após reconexão, isolamento entre contas, tentativa de injeção, validações, JSON inválido, limite de payload e limite de autenticação. Os testes Playwright sobem API, MongoDB e Vite isolados nas portas 5000/5173; pare sua aplicação local antes de executá-los. Eles cobrem o fluxo completo no Chromium, edição/remoção de data, busca/filtros, confirmação de exclusão, sessão inválida, conteúdo HTML tratado como texto, tela móvel e recuperação de falha de rede.
 
 Em Linux, o Playwright pode exigir bibliotecas do sistema (`pnpm exec playwright install --with-deps chromium`). Em ambientes com Chromium já instalado, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` com o caminho do executável.
 

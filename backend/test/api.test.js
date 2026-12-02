@@ -109,6 +109,30 @@ test('API MERN integrada ao MongoDB', async (suite) => {
     assert.equal(response.body.user.passwordHash, undefined);
   });
 
+  await suite.test('aplica o limite de 72 bytes UTF-8 também no login', async () => {
+    const password = 'á'.repeat(36);
+    assert.equal(Buffer.byteLength(password, 'utf8'), 72);
+    await request(app)
+      .post('/api/auth/register')
+      .send({ name: 'Conta Unicode', email: 'unicode-login@example.com', password })
+      .expect(201);
+
+    const extendedPassword = `${password}x`;
+    assert.equal(Buffer.byteLength(extendedPassword, 'utf8'), 73);
+    assert.ok(extendedPassword.length < 72);
+    const rejected = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'unicode-login@example.com', password: extendedPassword })
+      .expect(400);
+    assert.ok(rejected.body.errors.some((error) => error.field === 'password'));
+    assert.equal(JSON.stringify(rejected.body).includes(extendedPassword), false);
+
+    await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'unicode-login@example.com', password })
+      .expect(200);
+  });
+
   await suite.test('protege todas as operações e rejeita JWT expirado ou malformado', async () => {
     for (const [method, path] of [
       ['get', '/api/tasks'],
